@@ -14,23 +14,46 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
+function WiseLogoMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 28 28"
+      aria-hidden
+      fill="currentColor"
+      className={className}
+    >
+      <circle cx="11" cy="14" r="7" opacity={0.42} />
+      <circle cx="17" cy="14" r="7" />
+    </svg>
+  )
+}
+
 /**
- * DESIGNER NOTE: Wise-style app sidebar (left navigation)
- * — Flat list only: Home, Cards, Transactions, Payments, Recipients, Insights (no sub-navigation).
- * — To restyle: edit className on Sidebar, or override --sidebar-* in globals.css
+ * Wise app sidebar — matches Figma: centered forest wordmark, grey inactive rows,
+ * active row = light pill + bold forest label + icon.
  */
 export function AppSidebar() {
   return (
     <Sidebar className="border-r border-sidebar-border">
-      <SidebarContent>
-        <SidebarGroup>
+      <SidebarHeader className="items-center px-3 pb-1 pt-6">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-sidebar-brand transition-opacity hover:opacity-90"
+        >
+          <WiseLogoMark className="size-7 shrink-0 text-sidebar-brand" />
+          <span className="text-xl font-bold tracking-tight">Wise</span>
+        </Link>
+      </SidebarHeader>
+      <SidebarContent className="px-1 pt-2">
+        <SidebarGroup className="px-1">
           <SidebarGroupContent>
-            <SidebarMenu>
+            <SidebarMenu className="gap-2">
               <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive>
                   <Link href="/" className="flex items-center gap-3">

@@ -7,6 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -16,6 +18,10 @@
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-nav: var(--sidebar-nav);
+  --color-sidebar-nav-active-bg: var(--sidebar-nav-active-bg);
+  --color-sidebar-nav-active-fg: var(--sidebar-nav-active-fg);
+  --color-sidebar-brand: var(--sidebar-brand);
   --color-sidebar: var(--sidebar);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
@@ -26,6 +32,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -48,84 +55,110 @@
 }
 
 /* ==========================================================================
-   DESIGNER NOTE: Theme variables (light mode)
-   All colours use HEX so you can copy values from Figma and paste here.
-   Key variables:
-   — --background / --foreground: page background and text
-   — --primary / --primary-foreground: primary buttons, links, badges (e.g. Wise green)
-   — --secondary, --muted, --accent: secondary UI surfaces
-   — --border, --input, --ring: borders and focus rings
-   — --radius: default border radius (buttons, cards, inputs)
-   — --sidebar-*: sidebar-specific colours
+   Wise UI tokens → ShadCN CSS variables
+   Sources: Wise UI Primitives + Light/Dark semantic JSON (Figma export).
+   Light: semantic.color.* mode "Light" | Dark: mode "Dark"
+   Primitives cited in aliases (e.g. color/brightGreen/500 = #9EE770).
    ========================================================================== */
 :root {
+  color-scheme: light;
+  /* Primitives.dimension-2.5 → 10px */
   --radius: 0.625rem;
+  /* background.surface.screen + text.neutral.bold */
   --background: #ffffff;
-  --foreground: #252525;
+  --foreground: #0b0c0a;
+  /* surface.elevated / same screen in light */
   --card: #ffffff;
-  --card-foreground: #252525;
+  --card-foreground: #0b0c0a;
   --popover: #ffffff;
-  --popover-foreground: #252525;
-  --primary: #343434;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #343434;
-  --muted: #f5f5f5;
-  --muted-foreground: #737373;
-  --accent: #f5f5f5;
-  --accent-foreground: #343434;
-  --destructive: #dc2626;
-  --border: #e5e5e5;
-  --input: #e5e5e5;
-  --ring: #a3a3a3;
-  --chart-1: #e07c2e;
-  --chart-2: #2a9d8f;
-  --chart-3: #3d5a80;
-  --chart-4: #e9c46a;
-  --chart-5: #e76f51;
-  --sidebar: #fafafa;
-  --sidebar-foreground: #252525;
-  --sidebar-primary: #343434;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #f5f5f5;
-  --sidebar-accent-foreground: #343434;
-  --sidebar-border: #e5e5e5;
-  --sidebar-ring: #a3a3a3;
+  --popover-foreground: #0b0c0a;
+  /* background.brand.bold + text on brand (forestGreen/600) */
+  --primary: #9ee770;
+  --primary-foreground: #163300;
+  /* background.neutral.bold */
+  --secondary: #ecede8;
+  --secondary-foreground: #0b0c0a;
+  /* background.neutral.subtle */
+  --muted: #f6f7f4;
+  --muted-foreground: #5a5e58;
+  /* hover wash: neutral.subtle.hovered */
+  --accent: #ecede8;
+  --accent-foreground: #0b0c0a;
+  /* text.danger.bold → red/500 */
+  --destructive: #cb2730;
+  --destructive-foreground: #ffffff;
+  /* border.neutral.subtle */
+  --border: #d7d8d2;
+  /* surface.control + border feel */
+  --input: #d7d8d2;
+  /* focus.brand.bold */
+  --ring: #163300;
+  /* Charts: primitives brightGreen, blue, yellow, purple, red */
+  --chart-1: #9ee770;
+  --chart-2: #2cb1ff;
+  --chart-3: #b39200;
+  --chart-4: #8f52ff;
+  --chart-5: #cb2730;
+  /* Sidebar — Figma: white rail, grey inactive nav, forest active + pill (gray/100 bg) */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b0c0a;
+  --sidebar-primary: #9ee770;
+  --sidebar-primary-foreground: #163300;
+  --sidebar-accent: #f6f7f4;
+  --sidebar-accent-foreground: #0b0c0a;
+  --sidebar-border: #e8ebe4;
+  --sidebar-ring: #163300;
+  --sidebar-brand: #163300;
+  --sidebar-nav: #8a8d88;
+  --sidebar-nav-active-bg: #f6f7f4;
+  --sidebar-nav-active-fg: #163300;
+  /* link.brand.bold (Light): default forest, hover / visited darker */
+  --link: #163300;
+  --link-hover: #002a00;
 }
 
-/* DESIGNER: Dark mode — add class "dark" to <html> to enable; these vars override :root in dark mode */
+/* Dark: semantic.mode "Dark" — screen gray/900, elevated gray/800, brand unchanged */
 .dark {
-  --background: #252525;
-  --foreground: #fafafa;
-  --card: #343434;
-  --card-foreground: #fafafa;
-  --popover: #343434;
-  --popover-foreground: #fafafa;
-  --primary: #ebebeb;
-  --primary-foreground: #252525;
-  --secondary: #454545;
-  --secondary-foreground: #fafafa;
-  --muted: #454545;
-  --muted-foreground: #a3a3a3;
-  --accent: #454545;
-  --accent-foreground: #fafafa;
-  --destructive: #ef4444;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.15);
-  --ring: #737373;
-  --chart-1: #6366f1;
-  --chart-2: #2dd4bf;
-  --chart-3: #e9c46a;
-  --chart-4: #a78bfa;
-  --chart-5: #f87171;
-  --sidebar: #252525;
-  --sidebar-foreground: #fafafa;
-  --sidebar-primary: #6366f1;
-  --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #454545;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: #737373;
+  color-scheme: dark;
+  --background: #0b0c0a;
+  --foreground: #ffffff;
+  --card: #161815;
+  --card-foreground: #ffffff;
+  --popover: #2f322d;
+  --popover-foreground: #ffffff;
+  --primary: #9ee770;
+  --primary-foreground: #163300;
+  --secondary: #2f322d;
+  --secondary-foreground: #ffffff;
+  --muted: #161815;
+  --muted-foreground: #b7b9b4;
+  --accent: #2f322d;
+  --accent-foreground: #ffffff;
+  --destructive: #cb2730;
+  --destructive-foreground: #ffffff;
+  --border: #5a5e58;
+  --input: #2f322d;
+  --ring: #9ee770;
+  --chart-1: #9ee770;
+  --chart-2: #91d3ff;
+  --chart-3: #ffd400;
+  --chart-4: #c4a6ff;
+  --chart-5: #ffa8ae;
+  --sidebar: #0b0c0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #9ee770;
+  --sidebar-primary-foreground: #163300;
+  --sidebar-accent: #2f322d;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2f322d;
+  --sidebar-ring: #9ee770;
+  --sidebar-brand: #9ee770;
+  --sidebar-nav: #b7b9b4;
+  --sidebar-nav-active-bg: #2f322d;
+  --sidebar-nav-active-fg: #9ee770;
+  /* link.brand.bold (Dark): lime ladder */
+  --link: #9ee770;
+  --link-hover: #81e143;
 }
 
 @layer base {

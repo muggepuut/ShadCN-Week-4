@@ -15,22 +15,19 @@ import { ChevronRight } from "lucide-react"
 
 /**
  * DESIGNER NOTE: Wise-style top header
- * — Left: sidebar trigger + WISE logo. Right: Earn CTA + user profile (avatar, name, dropdown).
- * — Restyle: edit button variants, avatar size, or add --wise-* CSS variables in globals.css.
+ * — Left: sidebar trigger + Wise wordmark (forest green, matches sidebar Figma).
+ * — Restyle: edit button variants, avatar size, or sidebar tokens in globals.css.
  */
 export function AppHeader() {
   return (
     <header className="flex h-14 shrink-0 items-center gap-4 border-b border-border bg-background px-4">
       <SidebarTrigger className="-ml-1" />
-      {/* DESIGNER: Replace with your logo asset or SVG; Wise uses green "WISE" wordmark */}
       <div className="flex items-center gap-2">
-        <span className="text-xl font-bold text-primary">WISE</span>
+        <span className="text-xl font-bold tracking-tight text-sidebar-brand">Wise</span>
       </div>
       <div className="flex flex-1" />
       <div className="flex items-center gap-2">
-        <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-          Earn €90
-        </Button>
+        <Button size="sm">Earn €90</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center gap-2">
