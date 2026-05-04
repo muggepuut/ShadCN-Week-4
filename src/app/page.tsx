@@ -1,10 +1,5 @@
 import Link from "next/link"
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -12,7 +7,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
+import { ArrowUpCircle, PlusCircle, ChevronDown, Landmark } from "lucide-react"
+
+/** Mask like Figma balance card: `51568` → `.. 5 1568` */
+function formatAccountMask(accountId: string) {
+  const digits = String(accountId).replace(/\D/g, "")
+  if (digits.length < 2) return `.. ${digits}`
+  return `.. ${digits[0]} ${digits.slice(1)}`
+}
 
 /**
  * DESIGNER NOTE: Wise-style dashboard — layout and structure only.
@@ -20,7 +22,7 @@ import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
  *
  * Sections:
  * — Total balance + action buttons (Send, Add money, Request)
- * — Currency account cards (EUR, AUD, CAD, GBP)
+ * — Currency balance cards (Figma layout: flag + code row, bank + masked id, large balance)
  * — Recent transactions list
  * — Footer (Provided by Wise Assets Europe)
  */
@@ -40,18 +42,14 @@ const RECENT_TRANSACTIONS = [
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col gap-8 p-6">
+    <div className="mx-auto flex w-full max-w-[976px] flex-1 flex-col gap-8 p-6">
       {/* Total balance + actions */}
       <section className="space-y-4">
         <h2 className="text-sm font-medium text-muted-foreground">Total balance</h2>
         <p className="text-3xl font-bold tracking-tight">1.00 EUR</p>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Send
-          </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Add money
-          </Button>
+          <Button size="sm">Send</Button>
+          <Button size="sm">Add money</Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button size="sm" variant="outline" className="gap-1">
@@ -67,18 +65,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Currency account cards */}
+      {/* Currency account cards — layout aligned to Figma balance card (flag + code, bank + mask, balance) */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CURRENCY_ACCOUNTS.map((account) => (
-          <Card key={account.code} className="bg-muted/50">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <span className="text-lg" aria-hidden>{account.flag}</span>
-              <CardTitle className="text-base font-medium">{account.label}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-1">
-              <p className="text-xs text-muted-foreground">Account - {account.accountId}</p>
-              <p className="text-2xl font-bold">{account.balance}</p>
-            </CardContent>
+          <Card
+            key={account.code}
+            className="gap-0 overflow-hidden rounded-2xl border-0 bg-secondary py-5 shadow-xs"
+          >
+            <div className="flex flex-col gap-4 px-5">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-card text-lg shadow-sm ring-1 ring-border/60"
+                  aria-hidden
+                >
+                  {account.flag}
+                </span>
+                <span className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                  {account.label}
+                </span>
+              </div>
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Landmark className="size-4 shrink-0 opacity-90" aria-hidden />
+                  <span className="tabular-nums tracking-tight">
+                    {formatAccountMask(account.accountId)}
+                  </span>
+                </div>
+                <p className="text-3xl font-bold tracking-tight text-foreground tabular-nums">
+                  {account.balance}
+                </p>
+              </div>
+            </div>
           </Card>
         ))}
       </section>
@@ -89,12 +106,12 @@ export default function Home() {
           <h2 className="text-lg font-semibold">Transactions</h2>
           <Link
             href="/"
-            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="text-sm font-medium text-link underline-offset-4 hover:text-link-hover hover:underline"
           >
             See all
           </Link>
         </div>
-        <ul className="divide-y divide-border rounded-lg border bg-card">
+        <ul className="divide-y divide-border rounded-lg bg-card shadow-xs">
           {RECENT_TRANSACTIONS.map((tx) => (
             <li key={tx.id} className="flex items-center gap-4 px-4 py-3">
               <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
